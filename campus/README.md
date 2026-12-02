@@ -33,4 +33,5 @@ Solo se crean o editan archivos dentro de `contenido/`, así que no se rehace la
 ## Tus datos
 
 El progreso (racha, repasos, fallos, notas, exámenes) se guarda en el navegador de cada dispositivo.
-Haz una copia de vez en cuando en **Copia de seguridad → Descargar copia**.
+Para tenerlo igual en el móvil y en el ordenador, usa **Ajustes y copia → Sincronizar dispositivos**.
+Y haz una copia de vez en cuando en **Ajustes y copia → Exportar / importar**.
