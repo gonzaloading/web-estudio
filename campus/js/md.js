@@ -76,15 +76,19 @@ function parseTest(lineas, key) {
   }).filter(p => p.q && p.ops.length >= 2 && p.ops.some(o => o.ok));
 }
 
-/** Bloque ```ejercicio: líneas "titulo:", "nivel:", "ejemplo:", "pista:"; el resto es el enunciado. */
+/** Bloque ```ejercicio: líneas "titulo:", "nivel:", "ejemplo:", "pista:"; el resto es el enunciado.
+ *  Casos teóricos (asignaturas de teoría): "ref:" (apartado), "pide:" (lo que te piden),
+ *  "solucion:" (respuesta modelo, plegada) y "clave:" (lo que busca el profe). */
 function parseEjercicio(lineas, key) {
-  const ej = { titulo: 'Ejercicio', nivel: '', ejemplos: [], pistas: [], enunciado: [] };
+  const ej = { titulo: 'Ejercicio', nivel: '', ref: '', ejemplos: [], pistas: [], pide: [], solucion: [], claves: [], enunciado: [] };
+  const LISTAS = { ejemplo: 'ejemplos', pista: 'pistas', pide: 'pide', solucion: 'solucion', clave: 'claves' };
   for (const l of lineas) {
-    const m = l.match(/^\s*(titulo|título|nivel|ejemplo|pista):\s*(.*)$/i);
+    const m = l.match(/^\s*(titulo|título|nivel|ref|ejemplo|pista|pide|solucion|solución|clave):\s*(.*)$/i);
     if (!m) { ej.enunciado.push(l); continue; }
-    const k = m[1].toLowerCase().replace('í', 'i');
-    if (k === 'ejemplo') ej.ejemplos.push(m[2]); else if (k === 'pista') ej.pistas.push(m[2]); else ej[k] = m[2].trim();
+    const k = m[1].toLowerCase().replace('í', 'i').replace('ó', 'o');
+    if (LISTAS[k]) ej[LISTAS[k]].push(m[2]); else ej[k] = m[2].trim();
   }
+  ej.caso = !!(ej.pide.length || ej.solucion.length);
   ej.enunciado = ej.enunciado.join('\n').trim();
   ej.id = hash(key + '|ej|' + ej.titulo);
   ej.tema = key;
@@ -93,10 +97,12 @@ function parseEjercicio(lineas, key) {
 function htmlEjercicio(ej) {
   const parrafos = ej.enunciado.split(/\n\s*\n/).map(p => `<p>${inline(p.replace(/\n/g, ' '))}</p>`).join('');
   return `<div class="ejer" data-ej="${ej.id}">
-    <div class="ejer-h"><span>💻 Ejercicio${ej.nivel ? ' · ' + esc(ej.nivel) : ''}</span></div>
+    <div class="ejer-h"><span>${ej.caso ? '🕵️ Caso' : '💻 Ejercicio'}${ej.nivel ? ' · ' + esc(ej.nivel) : ''}</span>${ej.ref ? `<span class="ej-ref">${esc(ej.ref)}</span>` : ''}</div>
     <h4>${inline(ej.titulo)}</h4>${parrafos}
+    ${ej.pide.length ? `<div class="ej-casos"><b>Lo que te piden</b><ul>${ej.pide.map(x => `<li>${inline(x)}</li>`).join('')}</ul></div>` : ''}
     ${ej.ejemplos.length ? `<div class="ej-casos"><b>Casos de prueba</b><ul>${ej.ejemplos.map(x => `<li><code>${esc(x)}</code></li>`).join('')}</ul></div>` : ''}
     ${ej.pistas.length ? `<details class="ej-pistas"><summary>Ver pista${ej.pistas.length > 1 ? 's' : ''} (${ej.pistas.length})</summary><ul>${ej.pistas.map(x => `<li>${inline(x)}</li>`).join('')}</ul></details>` : ''}
+    ${ej.solucion.length || ej.claves.length ? `<details class="ej-sol"><summary>Ver respuesta modelo</summary>${ej.solucion.map(x => `<p>${inline(x)}</p>`).join('')}${ej.claves.length ? `<div class="ej-claves"><b>🔑 Lo que busca el profe</b><ul>${ej.claves.map(x => `<li>${inline(x)}</li>`).join('')}</ul></div>` : ''}</details>` : ''}
     <div class="ej-acc" data-ej="${ej.id}"></div></div>`;
 }
 

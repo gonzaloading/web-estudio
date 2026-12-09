@@ -7,5 +7,6 @@
   { "id": "tema-06", "titulo": "Hardware: jerarquía de memoria y almacenamiento", "prioridad": "alta", "tipo": "teoria", "fuente": "PDF 6. Hardware - Jerarquía de memoria", "actualizado": "2026-11-04" },
   { "id": "tema-07", "titulo": "Hardware: periféricos", "prioridad": "media", "tipo": "teoria", "fuente": "PDF 7. Componentes externos - Periféricos", "actualizado": "2026-11-04" },
   { "id": "tema-08", "titulo": "Seguridad y prevención de riesgos", "prioridad": "media", "tipo": "teoria", "fuente": "PDF 8. Seguridad y prevención de riesgos", "actualizado": "2026-11-04" },
-  { "id": "tema-09", "titulo": "Software", "prioridad": "alta", "tipo": "teoria", "fuente": "PDF 9. Software", "actualizado": "2026-11-04" }
+  { "id": "tema-09", "titulo": "Software", "prioridad": "alta", "tipo": "teoria", "fuente": "PDF 9. Software", "actualizado": "2026-11-04" },
+  { "id": "casos", "titulo": "Casos prácticos para desarrollar", "prioridad": "alta", "tipo": "practica", "fuente": "Casos nuevos a partir de los temas 1–9 y las pistas del profe", "actualizado": "2026-12-09" }
 ]

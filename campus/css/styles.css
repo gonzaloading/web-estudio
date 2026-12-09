@@ -511,6 +511,13 @@ label.btn input { display: none }
 .ejer h4 { margin: 6px 0 8px; font-size: 18px; color: var(--tit) }
 .ej-casos ul { margin: 6px 0 0 }
 .ej-pistas { margin-top: 10px }
+.ejer-h { display: flex; justify-content: space-between; gap: 10px; flex-wrap: wrap }
+.ej-ref { font-family: ui-monospace, monospace; letter-spacing: 0; text-transform: none; font-weight: 700 }
+.ej-sol { margin-top: 10px; border-top: 1px dashed var(--morado-b); padding-top: 10px }
+.ej-sol summary { cursor: pointer; font-weight: 650; color: var(--morado-txt) }
+.ej-sol p { margin: 8px 0 0 }
+.ej-claves { margin-top: 10px; padding: 10px 12px; border-radius: 10px; background: var(--card) }
+.ej-claves ul { margin: 6px 0 0 }
 .ej-pistas summary { cursor: pointer; font-weight: 650; color: var(--morado-txt) }
 .ej-acc { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-top: 14px }
 .ej-est { display: flex; align-items: center; gap: 8px; font-size: 13px; color: var(--suave); font-weight: 650 }

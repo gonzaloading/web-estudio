@@ -77,6 +77,18 @@ const ESTADOS = [['', 'Pendiente'], ['hecho', 'Hecho, sin corregir'], ['correcto
 const plano = s => String(s).replace(/\*\*|==|`/g, '');
 
 export function promptEjercicio(ej) {
+  if (ej.caso) return [
+    `Corrige mi respuesta a este caso teórico de ${nombreAsig(ej.asig)} (1.º de DAM). En el examen es una pregunta a desarrollar de 1 punto.`, '',
+    `CASO: ${plano(ej.titulo)}${ej.ref ? ` (${ej.ref})` : ''}`, plano(ej.enunciado), '',
+    ...(ej.pide.length ? ['LO QUE ME PIDEN:', ...ej.pide.map(x => '- ' + plano(x)), ''] : []),
+    ...(ej.claves.length ? ['CLAVES QUE BUSCA EL PROFESOR:', ...ej.claves.map(x => '- ' + plano(x)), ''] : []),
+    'MI RESPUESTA: la pego aquí debajo.', '',
+    'Corrígela así:',
+    '1. Dime qué claves he puesto bien y cuáles me faltan o están mal.',
+    '2. Si hay un error de concepto, explícamelo en dos o tres frases.',
+    '3. Dime cómo dejarla redonda para el examen, sin escribírmela entera.',
+    '4. Termina con una nota sobre 1 punto, como en el examen.',
+  ].join('\n');
   return [
     `Corrige mi ejercicio de ${nombreAsig(ej.asig)} (1.º de DAM).`, '',
     `EJERCICIO: ${plano(ej.titulo)}${ej.nivel ? ` (nivel ${ej.nivel})` : ''}`, plano(ej.enunciado), '',
