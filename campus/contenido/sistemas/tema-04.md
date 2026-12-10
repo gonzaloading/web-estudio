@@ -49,6 +49,8 @@ No se elige a la ligera: su **tamaño depende de la placa base** que vaya dentro
 
 ## Sistemas de refrigeración {alta}
 
+> [!clave] **Pista del profe:** los **tipos de refrigeración** entran (pasiva y activa, por aire y líquida). Es una pregunta típica de desarrollo.
+
 Mantienen la **temperatura** de los componentes en niveles adecuados. Tanto el exceso de calor como el de frío hacen que funcionen mal.
 
 ### Refrigeración pasiva {alta}

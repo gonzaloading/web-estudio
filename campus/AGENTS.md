@@ -22,6 +22,8 @@ Solo toca `js/` o `css/` si el usuario pide **expresamente** un cambio de diseñ
 
 **Programación** tiene además un laboratorio interactivo aparte en `contenido/programacion/lab/` (motor en `lab.js`, `widgets.js` y `git.js`; contenido en `temario/t1.js` … `t5.js`). Para añadirle teoría o ejercicios, edita solo el `tN.js` de ese tema. Su progreso se guarda en `state.lab`.
 
+**Sistemas informáticos** tiene otro, SYS//LAB, en `contenido/sistemas/lab/`. Reutiliza `lab.css` y `java.js` del de Programación y les añade `si.css`; el motor está en `lab.js`, `widgets.js` (simuladores) y `juegos.js` (minijuegos), y el contenido en `temario/t1.js` … `t9.js` (no hay t8, que no entra en ningún examen). Su progreso va en `state.lab` con claves `si/ej/…` y `si/juego/…`. El examen aleatorio lee `banco.js`, que no se edita a mano: se regenera con `python3 herramientas/si-banco.py` a partir de los apuntes del Drive. Al pasar a la 2.ª evaluación, añade los temas nuevos como `tN.js` e impórtalos en `lab.js`.
+
 ## Procesar recursos nuevos (sigue estos pasos)
 
 Los apuntes originales (PDF, diapositivas, fotos…) están en `../recursos/<asig>/`, fuera de la web para que no se publiquen.

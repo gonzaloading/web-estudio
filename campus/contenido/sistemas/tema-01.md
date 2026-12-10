@@ -1,3 +1,5 @@
+> [!clave] **Pista del profe:** el tema 1 **seguramente no entra** en el examen. Si cae algo, será la **máquina de Turing solo a nivel teórico** (qué es y qué partes tiene), sin interpretar ninguna máquina.
+
 ## ¿Qué es un sistema informático? {alta}
 
 Un **sistema informático** es cualquier dispositivo electrónico en el que interactúan **tres componentes**:

@@ -47,9 +47,20 @@ export default function asignatura(el, r) {
 }
 
 // Acceso al laboratorio interactivo (contenido/<asig>/lab/), una web aparte que guarda su progreso en state.lab
+// (Programación: claves 'ej/…' y 'git/…'; Sistemas: 'si/ej/…' y 'si/juego/…')
 function tarjetaLab(a) {
-  const lab = state.lab || {};
-  const hechos = Object.keys(lab).filter(k => k.startsWith('ej/')).length, retos = Object.keys(lab).filter(k => k.startsWith('git/')).length;
+  const lab = state.lab || {}, k = Object.keys(lab);
+  if (a.id === 'sistemas') {
+    const hechos = k.filter(x => x.startsWith('si/ej/')).length, juegos = k.filter(x => x.startsWith('si/juego/') && lab[x]?.superado).length;
+    return `<a class="card lab-card" href="${esc(a.lab)}">
+    <div class="lab-card-t"><span class="lab-logo">{SYS<i>//</i>LAB}</span>
+      <h2>Laboratorio interactivo</h2>
+      <p>La teoría del 1.<sup>er</sup> trimestre con simuladores (Turing, conversiones, carrera de núcleos, Dual Channel, particiones…), ejercicios después de cada lección, <b>minijuegos</b> al acabar cada tema y un <b>examen aleatorio</b> con el formato real.</p>
+      ${hechos || juegos ? `<p class="lab-card-pr"><b>${hechos}</b> ejercicios hechos · <b>${juegos}</b> minijuegos superados</p>` : ''}</div>
+    <span class="btn lima">${hechos ? 'Continuar' : 'Entrar'} ${icon('chev')}</span>
+  </a>`;
+  }
+  const hechos = k.filter(x => x.startsWith('ej/')).length, retos = k.filter(x => x.startsWith('git/')).length;
   return `<a class="card lab-card" href="${esc(a.lab)}">
     <div class="lab-card-t"><span class="lab-logo">{JAVA<i>//</i>LAB}</span>
       <h2>Laboratorio interactivo</h2>

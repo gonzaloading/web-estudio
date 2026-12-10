@@ -83,9 +83,11 @@ Ordena de más rápida a más lenta.
 - Hay que mirar **qué tipo de RAM admite la placa**: no basta con querer poner más.
 - **GDDR** (*Graphics DDR*): la versión especializada en **gráficos** que usan las tarjetas gráficas (actual: GDDR6/GDDR7).
 
-> [!nota] El PDF dice que la RAM llega «hasta DDR6». En realidad la memoria actual de los ordenadores es **DDR5**; las versiones 6 y 7 que ya se usan son de **GDDR**, en tarjetas gráficas.
+> [!nota] El PDF dice que la RAM llega «hasta DDR6» (en clase se corrigió: «la DDR6 aún no salió»). En realidad la memoria actual de los ordenadores es **DDR5**; las versiones 6 y 7 que ya se usan son de **GDDR**, en tarjetas gráficas.
 
 ### Dual Channel, Quad Channel y Rank {media}
+
+> [!clave] **Pista del profe:** el **Dual Channel** entra: qué es, por qué conviene (dos módulos a la vez, más velocidad) y qué hace falta (que lo permita el chipset, dos módulos iguales en las ranuras del mismo color).
 
 - **Dual Channel**: se accede a **dos módulos a la vez** en lugar de a uno (*Single Channel*), lo que da **más velocidad**.
   - Requiere que el **chipset lo permita**, porque usa otro controlador de memoria.
@@ -246,6 +248,8 @@ Como curiosidad, el **HD DVD** de Toshiba fue el rival del Blu-ray y desapareci�
 ```
 
 ## Particiones {alta}
+
+> [!clave] **Pista del profe:** **MBR y GPT** entran: diferencias, y los tipos de partición de MBR (4 primarias, o 3 + 1 extendida con hasta 23 lógicas).
 
 Una **partición** es una **división lógica** del disco, hecha **por software**, no físicamente.
 

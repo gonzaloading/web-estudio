@@ -204,6 +204,8 @@ Es el «**cerebro**»: **ejecuta las instrucciones de los programas**. Tiene tre
 
 ### Características para elegir un procesador {alta}
 
+> [!clave] **Pista del profe:** por qué **más núcleos** suelen ganar a **pocos núcleos con más GHz**. Divide las instrucciones entre los núcleos (tandas) y multiplica por lo que tarda cada instrucción: 24 instrucciones en 8 núcleos a 1 s = 3 tandas × 1 s = **3 s**; en 4 núcleos a 0,75 s = 6 tandas × 0,75 s = **4,5 s**.
+
 - **Frecuencia de reloj** (Hz; hoy en **GHz**):
   - **Interna**: la velocidad a la que trabaja el procesador (2,4 GHz, 3 GHz…).
   - **Externa**: la velocidad a la que se comunica con la placa base. Cuanto **menor**, **más barata** es la placa.

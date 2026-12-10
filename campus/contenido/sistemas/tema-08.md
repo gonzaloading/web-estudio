@@ -1,3 +1,5 @@
+> [!nota] **Este tema NO ENTRA PARA NINGÚN EXAMEN** (lo dijo el profe, está apuntado en el PDF). Puedes saltártelo.
+
 ## Seguridad con los equipos e instalaciones {alta}
 
 - **Cables**: nunca tirados por el suelo; siempre **lo más estirados posible**.

@@ -1,3 +1,5 @@
+> [!clave] **Pista del profe:** las **conversiones entran seguro**. En tus apuntes de clase: «**hay que saber hacer las tablitas**»: la tabla del 0 al 15 en binario, octal y hexadecimal (en «Binario ↔ octal y binario ↔ hexadecimal») tienes que poder escribirla de memoria.
+
 ## Sistemas de numeración {alta}
 
 Un **sistema de numeración** es un conjunto de símbolos para representar valores numéricos. El número de símbolos (dígitos) es su **base**.
@@ -138,6 +140,8 @@ Pasa (300)₁₀ a hexadecimal.
 | 6 | 110 | | 6 | 0110 | | E (14) | 1110 |
 | 7 | 111 | | 7 | 0111 | | F (15) | 1111 |
 
+> [!truco] Para escribir la tabla en 30 segundos en el examen, rellena la columna binaria por columnas: el último bit alterna **0 1 0 1…**, el penúltimo va de dos en dos (**00 11 00 11…**), el siguiente de cuatro en cuatro y el primero de ocho en ocho. Del 10 al 15, A B C D E F.
+
 ### ¿Cuántos bits hacen falta? {media}
 
 Con **n bits** hay **2ⁿ combinaciones**: 1 bit → 2, 2 bits → 4, 3 bits → 8, 4 bits → 16, 8 bits → 256.
@@ -190,6 +194,8 @@ Pasa (110101)₂ a hexadecimal.
 - **b minúscula = bit** y **B mayúscula = byte**.
 - El **bit** es la **unidad mínima de información**.
 - El **byte** es la **unidad mínima de memoria**.
+
+> [!nota] La **tabla ASCII** del PDF (los 256 caracteres con sus códigos) **no entra**: está marcado en tus apuntes de clase. Basta con saber que la extendida tiene 256 caracteres y la estándar 128.
 
 > [!clave] **¿Por qué 1 byte = 8 bits?** La tabla **ASCII extendida** tiene **256 caracteres** (la estándar, 128) y **2⁸ = 256**. Por eso cada carácter que escribes en un archivo de texto ocupa **1 byte**.
 > **¿Por qué 1024 y no 1000?** Porque la memoria crece en **potencias de 2**: 1024 = **2¹⁰**; 1000 no es potencia de 2.
