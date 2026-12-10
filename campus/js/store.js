@@ -16,6 +16,7 @@ const base = () => ({
   tests: [],       // tests completos: { id, ts, fecha, asig, tema, modo, ok, total }
   ejercicios: {},  // idEjercicio -> { estado: 'hecho' | 'correcto', fecha }
   dias: {},        // fecha -> nº de actividades (para la racha)
+  lab: {},         // laboratorio de Programación: 'ej/<id>' -> { estado, fecha } · 'git/<reto>' -> fecha
   ultimoTema: null,
 });
 

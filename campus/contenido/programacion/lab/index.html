@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>JAVA//LAB · Programación · Mi campus</title>
+  <meta name="description" content="Programación en Java interactiva: teoría, visualizadores paso a paso, ejercicios con pistas y retos de Git.">
+  <meta name="theme-color" content="#0a120e">
+  <link rel="manifest" href="../../../manifest.webmanifest">
+  <link rel="icon" href="../../../icons/icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="../../../icons/icon-192.png">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <script>/* mismo tema que Mi campus, antes de pintar para que no parpadee */try{var v=JSON.parse(localStorage.getItem('gonzaloading-vista')||'{}'),t=v.tema||'auto';if(t==='auto')t=matchMedia('(prefers-color-scheme: dark)').matches?'oscuro':'claro';document.documentElement.dataset.tema=t}catch(e){}</script>
+  <link rel="stylesheet" href="lab.css">
+</head>
+<body>
+  <header class="top">
+    <button type="button" id="menu" class="top-b" aria-label="Abrir el temario">☰</button>
+    <a class="logo" href="#/" aria-label="JAVA LAB, inicio"><span class="br">{</span>JAVA<span class="sl">//</span>LAB<span class="br">}</span></a>
+    <a class="volver" href="../../../#/asignatura/programacion">← Mi campus</a>
+    <div class="modo-sw" role="group" aria-label="Modo de repaso">
+      <button type="button" data-modo="esencial" title="Lo que más cae, con resumen y ejercicios tipo examen"><span class="m-ic">⚡ </span><span class="m-l">Lo esencial</span><span class="m-c">Esencial</span></button>
+      <button type="button" data-modo="completo" title="Todo el temario en orden, desde el principio"><span class="m-ic">📚 </span>Temario</button>
+    </div>
+    <span id="xp" class="xp" title="Experiencia: 10 por ejercicio a la primera, 5 si te costó, 25 por reto de commit"></span>
+    <button type="button" id="tema" class="top-b" aria-label="Cambiar entre tema claro y oscuro" title="Tema claro / oscuro">◐</button>
+  </header>
+  <div class="lay">
+    <nav id="nav" class="nav" aria-label="Temario"></nav>
+    <main id="app"><p class="wrap tenue">Cargando el laboratorio…</p></main>
+  </div>
+  <div id="toast" class="toast" role="status"></div>
+  <noscript><p class="wrap">Esta página necesita JavaScript.</p></noscript>
+  <script type="module" src="lab.js"></script>
+</body>
+</html>

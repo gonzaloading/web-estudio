@@ -182,6 +182,15 @@ code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace }
 .tema-r .num .ic { width: 16px; height: 16px }
 .tema-r .tt small { color: var(--tenue) }
 .vacio-grande { text-align: center; padding: 40px 20px; margin-top: 20px }
+.lab-card { display: flex; align-items: center; gap: 22px; padding: 22px 24px; margin: 14px 0 8px; text-decoration: none; color: inherit; flex-wrap: wrap;
+  background: linear-gradient(135deg, var(--card) 55%, var(--lima-t)); border-color: var(--vb-b); transition: transform .15s, box-shadow .15s }
+.lab-card:hover { transform: translateY(-2px); box-shadow: 0 6px 22px rgba(20, 40, 30, .1) }
+.lab-card-t { flex: 1; min-width: 240px }
+.lab-card h2 { margin: 6px 0 4px; font-size: 20px; color: var(--tit) }
+.lab-card p { margin: 0; color: var(--suave); line-height: 1.5 }
+.lab-card .lab-card-pr { margin-top: 8px; color: var(--txt); font-size: 14px }
+.lab-logo { display: inline-block; font: 700 13px/1 ui-monospace, SFMono-Regular, Menlo, monospace; letter-spacing: .5px; padding: 6px 9px; border-radius: 7px; background: #0b1410; color: #cbe56b }
+.lab-logo i { font-style: normal; color: #5fd4d4 }
 .vacio-grande > .ic { width: 40px; height: 40px; color: var(--lima2) }
 .vacio-grande h3 { margin: 10px 0 6px; color: var(--tit) }
 .vacio-grande p { color: var(--suave); margin: 0 }

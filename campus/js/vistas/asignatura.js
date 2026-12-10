@@ -39,10 +39,24 @@ export default function asignatura(el, r) {
       <a class="btn borde" href="#/repaso?modo=practicar&asig=${a.id}">Practicar</a>
     </div>
   </section>
+  ${a.lab ? tarjetaLab(a) : ''}
   ${a.temas.length
     ? gruposDe(a).map(g => `<section class="grupo"><h2>${esc(g.nombre)}</h2><div class="card temas-l">${g.temas.map(t => filaTema(t)).join('')}</div></section>`).join('')
-    : `<div class="card pad vacio-grande">${icon('book')}<h3>Aún no hay temas</h3>
+    : a.lab ? '' : `<div class="card pad vacio-grande">${icon('book')}<h3>Aún no hay temas</h3>
         <p>Sube tus apuntes y pide que se añadan en <code>contenido/${a.id}/</code> (las instrucciones están en <code>AGENTS.md</code>).</p></div>`}`;
+}
+
+// Acceso al laboratorio interactivo (contenido/<asig>/lab/), una web aparte que guarda su progreso en state.lab
+function tarjetaLab(a) {
+  const lab = state.lab || {};
+  const hechos = Object.keys(lab).filter(k => k.startsWith('ej/')).length, retos = Object.keys(lab).filter(k => k.startsWith('git/')).length;
+  return `<a class="card lab-card" href="${esc(a.lab)}">
+    <div class="lab-card-t"><span class="lab-logo">{JAVA<i>//</i>LAB}</span>
+      <h2>Laboratorio interactivo</h2>
+      <p>Teoría con código que se ejecuta paso a paso, ejercicios con pistas después de cada tema, retos de commit con un terminal Git simulado y dos rutas: <b>lo esencial</b> o <b>todo el temario en orden</b>.</p>
+      ${hechos || retos ? `<p class="lab-card-pr"><b>${hechos}</b> ejercicios hechos · <b>${retos}</b> retos de commit</p>` : ''}</div>
+    <span class="btn lima">${hechos ? 'Continuar' : 'Entrar'} ${icon('chev')}</span>
+  </a>`;
 }
 
 function vistaTema(el, a, temaId) {

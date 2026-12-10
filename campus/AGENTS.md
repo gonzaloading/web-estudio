@@ -20,6 +20,8 @@ Solo toca `js/` o `css/` si el usuario pide **expresamente** un cambio de diseñ
 `bd` Base de datos · `programacion` Programación · `marcas` Lenguaje de marcas · `sistemas` Sistemas informáticos ·
 `entornos` Entornos de desarrollo · `ingles` Inglés · `sostenibilidad` Sostenibilidad
 
+**Programación** tiene además un laboratorio interactivo aparte en `contenido/programacion/lab/` (motor en `lab.js`, `widgets.js` y `git.js`; contenido en `temario/t1.js` … `t5.js`). Para añadirle teoría o ejercicios, edita solo el `tN.js` de ese tema. Su progreso se guarda en `state.lab`.
+
 ## Procesar recursos nuevos (sigue estos pasos)
 
 Los apuntes originales (PDF, diapositivas, fotos…) están en `../recursos/<asig>/`, fuera de la web para que no se publiquen.

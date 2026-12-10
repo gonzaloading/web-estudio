@@ -95,7 +95,7 @@ export function tarjetaAsig(a, detalle = false) {
   return `<a class="card asig" href="#/asignatura/${a.id}">
     <div class="asig-top">${asigIcon(a)}<b>${esc(a.nombre)}</b></div>
     <div class="asig-pr">${barra(pct)}<span>${pct}%</span></div>${meta}
-    <div class="ver">${a.temas.length ? 'Ver temas' : 'Sin temas todavía'} ${icon('chev')}</div></a>`;
+    <div class="ver">${a.temas.length ? 'Ver temas' : a.lab ? 'Laboratorio interactivo' : 'Sin temas todavía'} ${icon('chev')}</div></a>`;
 }
 
 export function filaTema(t, conAsig = false) {
