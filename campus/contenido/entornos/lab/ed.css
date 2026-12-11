@@ -1,0 +1,184 @@
+/* ===== DEV//LAB · Entornos de desarrollo (encima de lab.css y si.css) ===== */
+/* Acento naranja (el color de Entornos en Mi campus) en lugar del cian de SYS//LAB */
+:root { --acc: #ffb454; --acc-txt: #9a5a00; --sobre-acc: #2a1700; --acc-t: #fff1dc; --grid: rgba(154, 90, 0, .055); --neon: 255, 180, 84; --acc-hover: #ffc980 }
+:root[data-tema="oscuro"] { --bg: #0f0c08; --grid: rgba(255, 180, 84, .045); --acc-txt: #ffb454; --acc-t: rgba(255, 180, 84, .12); --card: #19140e; --card2: #201911; --borde: #3a2d1d; --borde2: #2a2116; --campo: #140f0a; --hover: #261e13; --barra-bg: #3a2d1d }
+::selection { background: rgba(var(--neon), .4) }
+.logo .br { color: #ffb454; text-shadow: 0 0 12px rgba(var(--neon), .55) }
+.logo .sl { color: #f472b6 }
+.modo-sw button.on { background: #ffb454; color: #2a1700; box-shadow: 0 0 18px rgba(var(--neon), .35) }
+.xp { color: var(--acc-txt); border-color: rgba(var(--neon), .35) }
+.btn.neon:hover { background: var(--acc-hover) }
+.cursor { background: #ffb454 }
+.grad { background: linear-gradient(92deg, var(--amb) 0%, var(--ko) 55%, var(--mor) 100%); -webkit-background-clip: text; background-clip: text; color: transparent }
+[data-tema="oscuro"] .grad { background-image: linear-gradient(92deg, #ffb454, #f07a7a 55%, #b596ff) }
+.cuenta div { color: #ffb454 }
+.toast { border-color: rgba(var(--neon), .4) }
+
+/* Bloque de código o diagrama de texto dentro de la teoría (siempre oscuro, como el IDE) */
+.ed-cod { margin: 10px 0; padding: 12px 14px; border-radius: 12px; background: var(--ide); color: var(--ide-txt); font: 13.5px/1.6 var(--mono); overflow-x: auto; white-space: pre; tab-size: 4 }
+
+/* ---------- simuladores ---------- */
+.ed-ficha { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 8px; margin: 10px 0 }
+.ed-ficha > div { padding: 9px 12px; border-radius: 11px; background: var(--card2); border: 1px solid var(--borde); display: flex; flex-direction: column; gap: 2px }
+.ed-ficha > div.ancho { grid-column: 1 / -1 }
+.ed-ficha span { font-size: 12px; color: var(--tenue); text-transform: uppercase; letter-spacing: .04em }
+.ed-ficha b { font-weight: 600; font-size: 14.5px }
+.ed-medidor { color: var(--acc-txt); letter-spacing: 3px }
+
+/* objetos */
+.ed-oo { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr); gap: 12px; align-items: start }
+.ed-clase { border: 2px dashed var(--borde); border-radius: 12px; padding: 10px 12px; background: var(--card2) }
+.ed-clase-t { font: 600 14px var(--mono); margin-bottom: 6px }
+.ed-clase-s { display: flex; flex-wrap: wrap; gap: 5px; align-items: center; margin: 6px 0 }
+.ed-clase-s > span { width: 100%; font-size: 12px }
+.ed-objs { display: flex; flex-wrap: wrap; gap: 8px }
+.ed-obj { flex: 1 1 200px; text-align: left; display: flex; flex-direction: column; gap: 2px; padding: 10px 12px; border-radius: 12px; border: 2px solid var(--borde); background: var(--card); cursor: pointer; font: inherit; color: inherit }
+.ed-obj.on { border-color: var(--acc); box-shadow: 0 0 0 3px rgba(var(--neon), .18) }
+.ed-obj b { font-family: var(--mono) }
+@media (max-width: 640px) { .ed-oo { grid-template-columns: 1fr } }
+
+/* tubería Java y fases */
+.ed-tubo { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin: 8px 0 }
+.ed-tubo > i { font-style: normal; color: var(--tenue); font-weight: 700 }
+.ed-paso { padding: 8px 12px; border-radius: 11px; border: 2px solid var(--borde); background: var(--card2); display: flex; flex-direction: column; min-width: 92px; opacity: .55; transition: opacity .2s, border-color .2s }
+.ed-paso b { font-family: var(--mono); font-size: 14px }
+.ed-paso span { font-size: 12px; color: var(--suave) }
+.ed-paso.hecho { opacity: 1 }
+.ed-paso.on { border-color: var(--acc); background: var(--acc-t) }
+.ed-fases { display: flex; flex-wrap: wrap; gap: 6px; margin: 6px 0 10px }
+.ed-fase { display: inline-flex; align-items: center; gap: 6px; padding: 7px 12px; border-radius: 99px; border: 1.5px solid var(--borde); background: var(--card2); font: 600 13.5px var(--sans); color: var(--suave); cursor: pointer }
+.ed-fase small { display: inline-grid; place-items: center; width: 20px; height: 20px; border-radius: 50%; background: var(--borde); color: var(--txt); font-size: 11px }
+.ed-fase.hecho { color: var(--txt) }
+.ed-fase.hecho small { background: var(--ok); color: var(--card) }
+.ed-fase.on { border-color: var(--acc); background: var(--acc-t); color: var(--tit) }
+.ed-fase.on small { background: var(--acc); color: var(--sobre-acc) }
+span.ed-fase { cursor: default }
+.ed-esfuerzo { display: flex; height: 26px; border-radius: 8px; overflow: hidden; margin: 10px 0; font-size: 12px; font-weight: 700 }
+.ed-esfuerzo i { font-style: normal; display: grid; place-items: center; background: var(--barra-bg); color: var(--suave); white-space: nowrap; overflow: hidden }
+.ed-esfuerzo i.mant { background: var(--acc); color: var(--sobre-acc) }
+
+/* caja negra / blanca */
+.ed-caja { display: flex; flex-direction: column; align-items: center; gap: 2px; margin: 10px auto; padding: 18px; max-width: 340px; border-radius: 14px; background: var(--ide); color: var(--ide-txt); font-size: 28px }
+.ed-caja span { font: 600 15px var(--mono) }
+.ed-caja small { font-size: 12px; opacity: .7 }
+.ed-prueba { display: flex; flex-wrap: wrap; gap: 8px; align-items: center }
+.ed-prueba label { display: inline-flex; align-items: center; gap: 6px }
+
+/* cascada */
+.ed-casc { display: flex; flex-direction: column; gap: 5px; margin: 8px 0 }
+.ed-esc { margin-left: calc(var(--k) * 7%); width: 46%; min-width: 180px; padding: 7px 12px; border-radius: 10px; border: 1.5px solid var(--borde); background: var(--card2); display: flex; flex-wrap: wrap; gap: 2px 8px; align-items: baseline; position: relative }
+.ed-esc small { font-size: 12px; font-weight: 700 }
+.ed-rev { margin-left: auto; font-size: 11px; color: var(--tenue) }
+.ed-esc.rehacer { border-color: var(--amb); background: var(--amb-t) }
+.ed-esc.origen small { color: var(--ko) }
+.ed-esc.detecta small { color: var(--azul) }
+@media (max-width: 640px) { .ed-esc { width: auto; margin-left: calc(var(--k) * 4%) } }
+
+/* cascada contra incremental */
+.ed-linea { display: grid; grid-template-columns: repeat(12, 1fr); gap: 4px; margin: 10px 0 4px }
+.ed-linea i { height: 18px; border-radius: 5px; background: var(--barra-bg); position: relative }
+.ed-linea i.hecho { background: color-mix(in srgb, var(--acc) 55%, var(--barra-bg)) }
+.ed-linea i.entrega::after { content: "📦"; position: absolute; top: -20px; left: 50%; transform: translateX(-50%); font-size: 13px }
+.ed-linea { margin-top: 26px }
+.ed-barra { position: relative; height: 30px; border-radius: 9px; background: var(--barra-bg); overflow: hidden; margin: 8px 0 }
+.ed-barra i { position: absolute; inset: 0 auto 0 0; background: var(--ok); opacity: .45; transition: width .35s }
+.ed-barra span { position: relative; display: block; padding: 5px 10px; font-size: 14px }
+
+/* espiral */
+.ed-esp { display: grid; grid-template-columns: minmax(220px, 300px) 1fr; gap: 14px; align-items: center }
+.ed-esp svg { width: 100%; height: auto }
+.ed-esp .eje { stroke: var(--borde); stroke-width: 1.5 }
+.ed-esp .cuad { fill: transparent; transition: fill .2s }
+.ed-esp .cuad.on { fill: var(--acc-t) }
+.ed-esp text { font: 600 12px var(--sans); fill: var(--tenue) }
+.ed-esp text.on { fill: var(--acc-txt); font-weight: 800 }
+.ed-esp .esp-f { fill: none; stroke: var(--borde); stroke-width: 2; stroke-dasharray: 3 4 }
+.ed-esp .esp-r { fill: none; stroke: var(--acc-txt); stroke-width: 3; stroke-linecap: round }
+.ed-esp .esp-p { fill: var(--acc); stroke: var(--card); stroke-width: 2 }
+.ed-esp-t ul { margin: 6px 0 0; padding-left: 18px }
+@media (max-width: 640px) { .ed-esp { grid-template-columns: 1fr } .ed-esp svg { max-width: 300px; margin: 0 auto } }
+
+/* RUP */
+.ed-rup { border-collapse: separate; border-spacing: 3px; width: 100%; min-width: 460px; font-size: 13px }
+.ed-rup button { font: 600 12.5px var(--sans); color: var(--txt); background: none; border: 0; padding: 4px 6px; border-radius: 7px; cursor: pointer; text-align: left }
+.ed-rup button:hover, .ed-rup button.on { background: var(--acc-t); color: var(--acc-txt) }
+.ed-rup thead button { width: 100%; text-align: center }
+.ed-rup th { font-weight: 600; text-align: left; white-space: nowrap }
+.ed-rup td { padding: 0; width: 18% }
+.ed-rup td i { display: block; height: 20px; border-radius: 5px; background: var(--acc); opacity: calc(.08 + var(--n) * .3) }
+.ed-rup td i.col { outline: 2px solid var(--acc-txt); outline-offset: 1px }
+.ed-rup tr.on td i { outline: 2px solid var(--acc-txt); outline-offset: 1px }
+.ed-rup tr.sep td { font-size: 11px; text-transform: uppercase; letter-spacing: .05em; color: var(--tenue); padding-top: 6px }
+
+/* manifiesto */
+.ed-manif { display: flex; flex-direction: column; gap: 6px }
+.ed-par { display: grid; grid-template-columns: 1fr auto 1fr; gap: 8px; align-items: center }
+.ed-par > span { font-size: 12px; color: var(--tenue) }
+.ed-par button { padding: 10px; border-radius: 11px; border: 2px solid var(--borde); background: var(--card2); font: 600 14px var(--sans); color: var(--txt); cursor: pointer }
+.ed-par button:hover { border-color: var(--acc) }
+.ed-par button.mas { border-color: var(--ok); background: var(--ok-t) }
+.ed-par button.menos { opacity: .55 }
+.ed-par.mal button.menos { border-color: var(--ko); opacity: 1; background: var(--ko-t) }
+
+/* parejas de programación */
+.ed-par-roles { display: grid; grid-template-columns: 1fr 1fr; gap: 8px }
+.ed-rol { padding: 10px 12px; border-radius: 12px; border: 2px solid var(--acc); background: var(--acc-t); display: flex; flex-direction: column; gap: 2px }
+.ed-rol.nav { border-color: var(--azul); background: var(--azul-t) }
+.ed-rol span { font-weight: 700 }
+.ed-rol small { color: var(--suave) }
+
+/* Scrum */
+.ed-sprint { display: flex; flex-wrap: wrap; gap: 4px; margin: 8px 0 }
+.ed-sprint span { min-width: 30px; height: 30px; padding: 0 6px; display: grid; place-items: center; border-radius: 8px; border: 1.5px solid var(--borde); background: var(--card2); font: 700 12px var(--mono); color: var(--tenue) }
+.ed-sprint span.reu { border-style: dashed }
+.ed-sprint span.hecho { background: var(--ok-t); border-color: var(--ok); color: var(--txt) }
+.ed-sprint span.on { background: var(--acc); border-color: var(--acc); color: var(--sobre-acc) }
+
+/* GCS */
+.ed-conf { border: 1.5px solid var(--borde); border-radius: 12px; padding: 10px 12px; background: var(--card2); display: flex; flex-direction: column; gap: 5px }
+.ed-conf-t { margin-bottom: 2px }
+.ed-ec { display: flex; justify-content: space-between; padding: 6px 10px; border-radius: 8px; background: var(--card); border: 1px solid var(--borde2); font-size: 14px }
+.ed-ec b { font-family: var(--mono) }
+.ed-ec.marcado { border-color: var(--amb); background: var(--amb-t) }
+.ed-ec.nuevo { border-color: var(--ok); background: var(--ok-t); animation: entra .3s }
+
+/* ---------- minijuegos nuevos ---------- */
+.pj { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 6px }
+.pj-col { display: flex; flex-direction: column; gap: 7px }
+.pj-b { padding: 11px 12px; border-radius: 12px; border: 2px solid var(--borde); background: var(--card2); font: 600 14.5px/1.35 var(--sans); color: var(--txt); text-align: left; cursor: pointer; transition: transform .1s, border-color .15s }
+.pj-b.izq { font-weight: 700 }
+.pj-b.der { font-weight: 500 }
+.pj-b:hover:not(:disabled) { border-color: var(--acc); transform: translateY(-1px) }
+.pj-b.sel { border-color: var(--acc); background: var(--acc-t); box-shadow: 0 0 0 3px rgba(var(--neon), .2) }
+.pj-b.hecha { border-color: var(--ok); background: var(--ok-t); opacity: .6; cursor: default }
+.pj-b.mal { border-color: var(--ko); background: var(--ko-t); animation: vibra .3s }
+@media (max-width: 560px) { .pj { gap: 6px } .pj-b { padding: 9px; font-size: 13.5px } }
+.or-sol { margin: 0 auto 12px; max-width: 560px; padding-left: 26px; min-height: 1em; font-weight: 600 }
+.or-sol li { padding: 4px 0; animation: entra .25s }
+.or-sol li::marker { color: var(--acc-txt); font-weight: 800 }
+.or-ops { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 8px }
+.jg-op.mal { animation: vibra .3s }
+
+/* La prueba de escritorio enseña código: alineado a la izquierda y con sangría */
+.j-traza .jg-q { font-size: 17px; text-align: left }
+.j-traza .jg-q code { display: block; margin-top: 8px; padding: 12px 14px; border-radius: 10px; background: var(--ide); color: var(--ide-txt); font: 500 15px/1.6 var(--mono); white-space: pre-wrap; text-align: left }
+.j-traza .jg-op { font-family: var(--mono) }
+
+/* ---------- examen: parte del diagrama ---------- */
+.df-sel { display: flex; flex-wrap: wrap; gap: 5px; margin: 10px 0 }
+.df-card { border: 1px solid var(--borde); border-radius: 16px; background: var(--card); box-shadow: var(--sombra); padding: 16px 18px; margin: 10px 0 }
+.df-h { display: flex; flex-wrap: wrap; align-items: center; gap: 8px }
+.df-h .nivel { color: var(--acc-txt); letter-spacing: 2px; margin-right: auto }
+.df-reloj { font: 800 18px var(--mono); color: var(--tit) }
+.df-reloj.bajo { color: var(--ko) }
+.df-card h3 { margin: 12px 0 6px }
+.df-enun { font-size: 16px; line-height: 1.55 }
+.df-ej { margin: 10px 0; padding: 8px 12px; border-radius: 10px; background: var(--card2); border: 1px dashed var(--borde); font-size: 14.5px }
+.df-ej ul { margin: 4px 0 0; padding-left: 18px }
+.df-pistas { margin: 8px 0; padding: 8px 12px; border-radius: 10px; background: var(--amb-t) }
+.df-pistas summary { cursor: pointer; font-weight: 600 }
+.df-pistas ul { margin: 6px 0 2px; padding-left: 18px }
+.df-rub { display: flex; flex-direction: column; gap: 7px; margin: 6px 0 }
+.df-rub .chk { align-items: flex-start }
+.df-nota { font-size: 17px; margin: 10px 0 0 }
+.ex-total { margin: 14px 0; padding: 14px 16px; border-radius: 14px; background: linear-gradient(120deg, var(--card) 50%, var(--acc-t)); border: 1px solid var(--borde); font-size: 16px }

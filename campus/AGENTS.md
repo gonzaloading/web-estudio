@@ -24,6 +24,8 @@ Solo toca `js/` o `css/` si el usuario pide **expresamente** un cambio de diseñ
 
 **Sistemas informáticos** tiene otro, SYS//LAB, en `contenido/sistemas/lab/`. Reutiliza `lab.css` y `java.js` del de Programación y les añade `si.css`; el motor está en `lab.js`, `widgets.js` (simuladores) y `juegos.js` (minijuegos), y el contenido en `temario/t1.js` … `t9.js` (no hay t8, que no entra en ningún examen). Su progreso va en `state.lab` con claves `si/ej/…` y `si/juego/…`. El examen aleatorio lee `banco.js`, que no se edita a mano: se regenera con `python3 herramientas/si-banco.py` a partir de los apuntes del Drive. Al pasar a la 2.ª evaluación, añade los temas nuevos como `tN.js` e impórtalos en `lab.js`.
 
+**Entornos de desarrollo** tiene DEV//LAB en `contenido/entornos/lab/`, hecho sobre el de Sistemas: carga `lab.css` y `si.css` y le añade `ed.css` (acento naranja); su `widgets.js` reutiliza el simulador `compila` de SYS//LAB y su `juegos.js` usa el motor de SYS//LAB y añade los tipos `parejas` y `orden`. El contenido (Tema 1 hasta el apartado 11, pág. 35) está en `temario/b1.js` … `b8.js`, y `b9.js` es la parte práctica (diagramas de flujo). El examen aleatorio lee `banco.js` (este sí se edita a mano: la primera opción es la correcta) y `diagramas.js` (ejercicios de diagramas con soluciones probadas en PSeInt). Su progreso va en `state.lab` con claves `ed/ej/…` y `ed/juego/…`.
+
 ## Procesar recursos nuevos (sigue estos pasos)
 
 Los apuntes originales (PDF, diapositivas, fotos…) están en `../recursos/<asig>/`, fuera de la web para que no se publiquen.

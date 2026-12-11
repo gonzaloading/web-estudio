@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>DEV//LAB · Entornos de desarrollo · Mi campus</title>
+  <meta name="description" content="Entornos de desarrollo interactivo: el Tema 1 con simuladores, ejercicios después de cada lección, minijuegos y examen aleatorio con su parte de diagrama.">
+  <meta name="theme-color" content="#0f0c08">
+  <link rel="manifest" href="../../../manifest.webmanifest">
+  <link rel="icon" href="../../../icons/icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="../../../icons/icon-192.png">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <script>/* mismo tema que Mi campus, antes de pintar para que no parpadee */try{var v=JSON.parse(localStorage.getItem('gonzaloading-vista')||'{}'),t=v.tema||'auto';if(t==='auto')t=matchMedia('(prefers-color-scheme: dark)').matches?'oscuro':'claro';document.documentElement.dataset.tema=t}catch(e){}</script>
+  <!-- Base visual de JAVA//LAB; si.css añade ejercicios de clasificar, simuladores y juegos; ed.css pone el color naranja y lo propio de Entornos -->
+  <link rel="stylesheet" href="../../programacion/lab/lab.css">
+  <link rel="stylesheet" href="../../sistemas/lab/si.css">
+  <link rel="stylesheet" href="ed.css">
+</head>
+<body>
+  <header class="top">
+    <button type="button" id="menu" class="top-b" aria-label="Abrir el temario">☰</button>
+    <a class="logo" href="#/" aria-label="DEV LAB, inicio"><span class="br">{</span>DEV<span class="sl">//</span>LAB<span class="br">}</span></a>
+    <a class="volver" href="../../../#/asignatura/entornos">← Mi campus</a>
+    <div class="modo-sw" role="group" aria-label="Modo de repaso">
+      <button type="button" data-modo="esencial" title="Lo que más cae en el test, con un resumen de cada lección"><span class="m-ic">⚡ </span><span class="m-l">Lo esencial</span><span class="m-c">Esencial</span></button>
+      <button type="button" data-modo="completo" title="Todo el Tema 1 en orden, desde el principio"><span class="m-ic">📚 </span>Temario</button>
+    </div>
+    <span id="xp" class="xp" title="Experiencia: 10 por ejercicio a la primera, 5 si te costó, 30 por minijuego superado"></span>
+    <button type="button" id="tema" class="top-b" aria-label="Cambiar entre tema claro y oscuro" title="Tema claro / oscuro">◐</button>
+  </header>
+  <div class="lay">
+    <nav id="nav" class="nav" aria-label="Temario"></nav>
+    <main id="app"><p class="wrap tenue">Cargando el laboratorio…</p></main>
+  </div>
+  <div id="toast" class="toast" role="status"></div>
+  <noscript><p class="wrap">Esta página necesita JavaScript.</p></noscript>
+  <script type="module" src="lab.js"></script>
+</body>
+</html>

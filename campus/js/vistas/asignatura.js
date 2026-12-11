@@ -47,9 +47,19 @@ export default function asignatura(el, r) {
 }
 
 // Acceso al laboratorio interactivo (contenido/<asig>/lab/), una web aparte que guarda su progreso en state.lab
-// (Programación: claves 'ej/…' y 'git/…'; Sistemas: 'si/ej/…' y 'si/juego/…')
+// (Programación: claves 'ej/…' y 'git/…'; Sistemas: 'si/ej/…' y 'si/juego/…'; Entornos: 'ed/ej/…' y 'ed/juego/…')
 function tarjetaLab(a) {
   const lab = state.lab || {}, k = Object.keys(lab);
+  if (a.id === 'entornos') {
+    const hechos = k.filter(x => x.startsWith('ed/ej/')).length, juegos = k.filter(x => x.startsWith('ed/juego/') && lab[x]?.superado).length;
+    return `<a class="card lab-card" href="${esc(a.lab)}">
+    <div class="lab-card-t"><span class="lab-logo">{DEV<i>//</i>LAB}</span>
+      <h2>Laboratorio interactivo</h2>
+      <p>El Tema 1 hasta el control de versiones con simuladores (caja negra y blanca, cascada, espiral, RUP, un sprint de Scrum…), ejercicios después de cada lección, <b>minijuegos</b> y un <b>examen aleatorio</b> con test y diagrama de flujo.</p>
+      ${hechos || juegos ? `<p class="lab-card-pr"><b>${hechos}</b> ejercicios hechos · <b>${juegos}</b> minijuegos superados</p>` : ''}</div>
+    <span class="btn lima">${hechos ? 'Continuar' : 'Entrar'} ${icon('chev')}</span>
+  </a>`;
+  }
   if (a.id === 'sistemas') {
     const hechos = k.filter(x => x.startsWith('si/ej/')).length, juegos = k.filter(x => x.startsWith('si/juego/') && lab[x]?.superado).length;
     return `<a class="card lab-card" href="${esc(a.lab)}">
