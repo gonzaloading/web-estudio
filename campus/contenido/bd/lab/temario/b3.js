@@ -1,0 +1,120 @@
+// B3 · Bases de datos: qué son, conceptos, estructura (esquema y metadatos) y usos (UD 1, diapositivas 27–38).
+export default {
+  num: 3, tema: 1, titulo: 'Bases de datos: conceptos y estructura', corto: 'Bases de datos', color: '#86efac', colorClaro: '#15803d',
+  desc: 'Qué es una base de datos, el vocabulario (dato, campo, registro, clave, vista, índice…), el esquema y para qué se usan.',
+  lecciones: [
+    {
+      id: 'bbdd', titulo: 'Qué es una base de datos', pag: '27–28', esencial: true, min: 6,
+      resumen: [
+        'Una **base de datos** es una **colección de información** de un **mismo contexto**, guardada de forma **organizada** en **ficheros**, generalmente **binarios**.',
+        'Se organiza en **tablas**; cada tabla guarda información sobre **un objeto**.',
+        'Las tablas forman **relaciones** entre ellas, para mantener la información **ordenada y coherente**.',
+        'Cada tabla tiene **filas** y **columnas**: cada **fila** es un **registro** y cada **columna**, un **campo**.',
+      ],
+      teoria: [
+        { p: 'Una **base de datos** es una **colección de información perteneciente a un mismo contexto**, almacenada de forma **organizada** en **ficheros**, generalmente **binarios**.' },
+        { ul: ['Está organizada en **tablas**, y cada una almacena información sobre **un objeto** (alumnos, cursos, notas…).', 'Las tablas forman **relaciones** entre ellas, lo que ayuda a mantener la información de diversos objetos de forma **ordenada y coherente**.', 'Cada tabla está estructurada en **filas** y **columnas**: cada **fila** representa un **registro** y cada **columna**, un **campo**.'] },
+        { tabla: [['dni', 'nombre', 'ciudad', 'cod_curso'], ['11111111A', 'Ana', 'Sevilla', 'DAM1'], ['22222222B', 'Luis', 'Málaga', 'DAM1'], ['33333333C', 'Eva', 'Sevilla', 'ASIR1']] },
+        { p: 'Arriba, la tabla **ALUMNOS**: cada **fila** (un alumno) es un **registro** y cada **columna** (dni, nombre…) es un **campo**. El campo **cod_curso** la **relaciona** con otra tabla, CURSOS, donde está el nombre de cada curso: así no se repite en cada alumno.' },
+        { caja: 'clave', t: 'Fila = **registro**. Columna = **campo**. Una tabla = información sobre **un objeto**. Las tablas se **relacionan** entre sí.' },
+        { caja: 'extra', t: 'Con ficheros sueltos (bloque B1–B2) cada programa guardaba sus datos a su manera y se repetían en varios sitios: si Ana cambiaba de ciudad había que cambiarlo en cada fichero. Una base de datos junta todo en un sitio y lo relaciona: por eso «ordenada y coherente».' },
+      ],
+      ejercicios: [
+        { tipo: 'test', e: true, enunciado: 'Según los apuntes, una base de datos es…', opciones: ['Una colección de información de un mismo contexto guardada de forma organizada en ficheros, generalmente binarios', 'Un programa que gestiona ficheros de texto', 'Un fichero secuencial muy grande', 'Un conjunto de hojas de cálculo'], ok: 0 },
+        { tipo: 'test', e: true, enunciado: 'En una tabla, cada **fila** representa…', opciones: ['Un registro', 'Un campo', 'Un tipo de datos', 'Una relación'], ok: 0, explicacion: 'Y cada columna, un campo.' },
+        { tipo: 'test', enunciado: '¿Para qué sirven las **relaciones** entre tablas?', opciones: ['Para mantener la información de diversos objetos ordenada y coherente', 'Para comprimir los datos', 'Para ordenar los registros alfabéticamente', 'Para dar permisos a los usuarios'], ok: 0 },
+        { tipo: 'test', enunciado: 'Los ficheros donde se guarda una base de datos son, generalmente…', opciones: ['Binarios', 'De texto plano', 'Secuenciales en cinta', 'Ficheros de configuración .ini'], ok: 0 },
+      ],
+    },
+    {
+      id: 'conceptos', titulo: 'Conceptos: del dato al procedimiento', pag: '29–32', esencial: true, min: 13,
+      resumen: [
+        '**Dato**: información concreta sobre algún concepto · **campo** (columna): identificador de toda una familia de datos; pertenece a un **tipo de datos** (numérico o alfanumérico).',
+        '**Registro** (tupla o fila): datos referentes a un mismo concepto · **campo clave**: identifica de forma **única** cada registro · **tabla**: conjunto de registros bajo un mismo nombre.',
+        '**Consulta**: instrucción para hacer peticiones a la BD · **índice**: estructura con ciertos datos de una tabla que facilita **buscar y ordenar**.',
+        '**Vista**: transformación de una o más tablas que da una tabla **virtual**: no se guardan sus datos, **sí su definición**.',
+        '**Informe**: listado ordenado y fácil de leer · **guion** (script): instrucciones que, en orden, hacen mantenimiento avanzado · **procedimiento**: script **guardado en la BD** que forma parte de su **esquema**.',
+      ],
+      teoria: [
+        { p: 'Este es el vocabulario básico. Cae mucho en el test, así que conviene saber la definición **y** reconocerlo en un ejemplo.' },
+        { tabla: [['Concepto', 'Definición (apuntes)', 'En la tabla ALUMNOS'],
+          ['**Dato**', 'Información concreta sobre algún concepto.', '«Sevilla»'],
+          ['**Campo**', 'Identificador para toda una familia de datos. También **columna**. Pertenece a un **tipo de datos**.', 'La columna «ciudad»'],
+          ['**Tipo de datos**', 'Indica la naturaleza del campo: **numérico** o **alfanumérico**.', 'nota → numérico; nombre → alfanumérico'],
+          ['**Registro**', 'Recolección de datos referentes a un mismo concepto. También **tupla** o **fila**.', 'Todo lo de Eva'],
+          ['**Campo clave**', 'Campo especial que **identifica de forma única** a cada registro.', 'dni'],
+          ['**Tabla**', 'Conjunto de registros bajo un mismo nombre.', 'ALUMNOS'],
+          ['**Consulta**', 'Instrucción para hacer **peticiones** a una base de datos.', '«Dame los aprobados»'],
+          ['**Índice**', 'Estructura que almacena **ciertos datos** de una tabla y hace más fácil **buscar y ordenar** los registros.', 'Los nombres ordenados con su n.º de fila'],
+          ['**Vista**', 'Transformación de una o más tablas para obtener una **nueva tabla virtual**: **no se almacenan sus datos**, pero **sí su definición**.', '«Aprobados de Sevilla»'],
+          ['**Informe**', 'Listado **ordenado** de campos y registros seleccionados en un formato **fácil de leer**.', 'El listado por ciudades para imprimir'],
+          ['**Guion (script)**', 'Conjunto de instrucciones que, ejecutadas **en orden**, realizan operaciones **avanzadas de mantenimiento** de los datos.', 'fin_curso.sql'],
+          ['**Procedimiento**', 'Tipo especial de **script** que está **almacenado en la base de datos** y forma parte de su **esquema**.', 'CALL fin_de_curso()']] },
+        { widget: 'tabla' },
+        { caja: 'trampa', t: 'La **vista** parece una tabla, pero es **virtual**: se guarda su **definición** (la consulta), **no sus datos**. Y el **índice** no es un informe: es una estructura **interna** para **buscar y ordenar** más rápido.' },
+        { caja: 'truco', t: '**Guion** vs **procedimiento**: los dos son listas de instrucciones; la diferencia es **dónde viven**. El guion es un fichero aparte; el procedimiento está **guardado dentro de la BD** (en su esquema).' },
+        { caja: 'clave', t: 'Sinónimos que caen: **campo = columna** · **registro = tupla = fila** · **guion = script**.' },
+      ],
+      ejercicios: [
+        { tipo: 'clasificar', e: true, enunciado: 'En la tabla `CLIENTES (dni, nombre, telefono)`, ¿qué es cada cosa?', grupos: ['Dato', 'Campo', 'Registro', 'Campo clave'], items: [['«600123123»', 0], ['«María»', 0], ['La columna «telefono»', 1], ['La columna «nombre»', 1], ['Toda la fila de María', 2], ['Una tupla', 2], ['dni (no se repite)', 3]] },
+        { tipo: 'test', e: true, enunciado: 'Una **vista**…', opciones: ['Es una tabla virtual: se guarda su definición pero no sus datos', 'Es una copia de la tabla guardada en otro fichero', 'Es un listado impreso con los datos ordenados', 'Es una tabla con los metadatos'], ok: 0 },
+        { tipo: 'test', e: true, enunciado: '¿Qué diferencia a un **procedimiento** de un **guion**?', opciones: ['El procedimiento está almacenado en la base de datos y forma parte de su esquema', 'El procedimiento no tiene instrucciones', 'El guion solo puede tener una instrucción', 'El guion se guarda dentro de la tabla'], ok: 0 },
+        { tipo: 'test', e: true, enunciado: 'Estructura que almacena ciertos datos de una tabla y hace más fácil **buscar y ordenar** sus registros:', opciones: ['Índice', 'Vista', 'Informe', 'Consulta'], ok: 0 },
+        { tipo: 'test', enunciado: 'Según los apuntes, el tipo de datos de un campo puede ser…', opciones: ['Numérico o alfanumérico', 'Texto o binario', 'Fijo o variable', 'Clave o no clave'], ok: 0 },
+        { tipo: 'escribe', enunciado: 'Otro nombre que dan los apuntes a un **registro**, además de fila: (una palabra)', respuesta: ['tupla'], placeholder: 'Una palabra' },
+        { tipo: 'test', nivel: 2, enunciado: 'Un **listado ordenado** de campos y registros seleccionados, en un formato fácil de leer, es…', opciones: ['Un informe', 'Una vista', 'Un índice', 'Un guion'], ok: 0 },
+      ],
+    },
+    {
+      id: 'esquema', titulo: 'Estructura: el esquema y los metadatos', pag: '33–35', esencial: true, min: 5,
+      resumen: [
+        'Las BBDD almacenan los datos a través de un **esquema**.',
+        'El esquema contiene todo lo necesario para organizar la información con **tablas, registros y campos**, y **otros objetos** (procedimientos, vistas, índices…).',
+        'El esquema también se llama **metainformación** o **metadatos**.',
+        'Los SGBD modernos guardan el esquema **en tablas que se pueden consultar**.',
+      ],
+      teoria: [
+        { p: 'Las bases de datos almacenan los datos a través de un **esquema**: la **estructura** de la base de datos. Contiene todo lo necesario para organizar la información mediante **tablas, registros y campos**, y también **otros objetos** necesarios para tratar los datos: **procedimientos, vistas, índices**, etc.' },
+        { p: 'El esquema también se suele llamar **metainformación** o **metadatos**: son «**datos sobre los datos**». Que la tabla ALUMNOS tiene un campo «nota» numérico es un metadato; que Ana tiene un 7,5 es un dato.' },
+        { caja: 'clave', t: 'Los **gestores modernos** guardan el esquema en **tablas que se pueden consultar**, como cualquier otra. En MySQL, por ejemplo, están en la base de datos `information_schema`.' },
+        { codigo: "SELECT table_name, column_name, data_type\nFROM information_schema.columns\nWHERE table_name = 'alumnos';" },
+        { caja: 'trampa', t: 'Esquema = **metadatos** = **metainformación**. No confundir con el **modelo** conceptual del Tema 2 (el diagrama E/R), que es el diseño previo en papel.' },
+      ],
+      ejercicios: [
+        { tipo: 'test', e: true, enunciado: 'El **esquema** de una base de datos también se llama…', opciones: ['Metainformación o metadatos', 'Informe', 'Consulta', 'Vista'], ok: 0 },
+        { tipo: 'test', e: true, enunciado: '¿Dónde guardan los SGBD modernos el esquema?', opciones: ['En tablas que se pueden consultar', 'En un fichero de texto aparte que no se puede leer', 'En la memoria RAM, y se pierde al apagar', 'En el índice de cada tabla'], ok: 0 },
+        { tipo: 'clasificar', enunciado: '¿Es un **dato** o un **metadato**?', grupos: ['Dato', 'Metadato'], items: [['Ana tiene un 7,5', 0], ['El teléfono de Luis es 600 111 222', 0], ['La tabla ALUMNOS tiene 4 campos', 1], ['El campo «nota» es numérico', 1], ['El campo clave de ALUMNOS es dni', 1], ['Existe una vista llamada aprobados', 1]] },
+        { tipo: 'test', enunciado: 'Además de tablas, registros y campos, el esquema contiene…', opciones: ['Otros objetos como procedimientos, vistas e índices', 'Solo las copias de seguridad', 'Los informes impresos', 'Los ficheros de movimientos'], ok: 0 },
+      ],
+    },
+    {
+      id: 'usos', titulo: 'Usos de las bases de datos', pag: '36–38', esencial: false, min: 4,
+      resumen: [
+        '**Administrativas** (clientes, pedidos, facturas, productos) · **contables** (pagos, balances, impuestos) · **motores de búsqueda** (documentos).',
+        '**Científicas** (clima, medio ambiente, química, geología) · **configuraciones** (parámetros de un sistema) · **bibliográficas** (libros, autores, editoriales).',
+        '**Censos** (datos demográficos) · **virus** (sus características y tratamiento) · **otros**: militares, deportes, filmotecas…',
+      ],
+      teoria: [
+        { tabla: [['Uso', 'Qué guardan'], ['**Administrativas**', 'Clientes, pedidos, facturas, productos…'], ['**Contables**', 'Pagos, balances, declaraciones de impuestos…'], ['**Motores de búsqueda**', 'Datos sobre distintos documentos'], ['**Científicas**', 'Datos climáticos, medioambientales, químicos, geológicos…'], ['**Configuraciones**', 'Distintos parámetros de un sistema'], ['**Bibliográficas**', 'Libros, autores, editoriales…'], ['**Censos**', 'Datos demográficos de distintas zonas geográficas'], ['**Virus**', 'Características de los virus y su forma de tratamiento'], ['**Otros usos**', 'Militares, deportes, filmotecas…']] },
+        { caja: 'ejemplo', t: 'El **registro de Windows** es una base de datos de **configuraciones**. La base de datos de un **antivirus**, una de **virus**. El catálogo de la biblioteca del instituto, una **bibliográfica**.' },
+      ],
+      ejercicios: [
+        { tipo: 'test', enunciado: 'Una base de datos con pagos, balances y declaraciones de impuestos es de uso…', opciones: ['Contable', 'Administrativo', 'Científico', 'Censal'], ok: 0 },
+        { tipo: 'clasificar', enunciado: '¿Qué uso tiene cada base de datos?', grupos: ['Administrativa', 'Científica', 'Bibliográfica', 'Configuraciones'], items: [['Facturas y pedidos de una tienda', 0], ['Productos de un almacén', 0], ['Temperaturas de las estaciones meteorológicas', 1], ['Muestras geológicas', 1], ['Libros y editoriales de una biblioteca', 2], ['Parámetros del sistema operativo', 3]] },
+      ],
+    },
+  ],
+  juegos: [
+    {
+      id: 'conceptos-par', titulo: 'Relaciona: el vocabulario de las BBDD', tipo: 'parejas', meta: 140,
+      desc: 'Une cada **concepto** con su definición. 3 rondas de 5 parejas: los fallos restan.',
+      pares: [
+        ['Dato', 'Información concreta sobre algún concepto'], ['Campo', 'Identificador de toda una familia de datos'], ['Tipo de datos', 'Naturaleza del campo: numérico o alfanumérico'],
+        ['Registro', 'Datos referentes a un mismo concepto'], ['Campo clave', 'Identifica de forma única cada registro'], ['Tabla', 'Conjunto de registros bajo un mismo nombre'],
+        ['Consulta', 'Instrucción para hacer peticiones a la BD'], ['Índice', 'Facilita buscar y ordenar los registros'], ['Vista', 'Tabla virtual: se guarda su definición'],
+        ['Informe', 'Listado ordenado y fácil de leer'], ['Guion', 'Instrucciones en orden para mantenimiento avanzado'], ['Procedimiento', 'Script guardado en la BD, parte del esquema'],
+        ['Esquema', 'Metadatos: la estructura de la BD'], ['Uso bibliográfico', 'Libros, autores y editoriales'], ['Uso científico', 'Datos climáticos, químicos o geológicos'],
+      ],
+    },
+  ],
+};

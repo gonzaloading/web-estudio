@@ -47,9 +47,19 @@ export default function asignatura(el, r) {
 }
 
 // Acceso al laboratorio interactivo (contenido/<asig>/lab/), una web aparte que guarda su progreso en state.lab
-// (Programación: claves 'ej/…' y 'git/…'; Sistemas: 'si/ej/…' y 'si/juego/…'; Entornos: 'ed/ej/…' y 'ed/juego/…')
+// (Programación: claves 'ej/…' y 'git/…'; Sistemas: 'si/ej/…' y 'si/juego/…'; Entornos: 'ed/ej/…' y 'ed/juego/…'; BD: 'bd/ej/…', 'bd/juego/…' y 'bd/er/…')
 function tarjetaLab(a) {
   const lab = state.lab || {}, k = Object.keys(lab);
+  if (a.id === 'bd') {
+    const hechos = k.filter(x => x.startsWith('bd/ej/')).length, diag = k.filter(x => x.startsWith('bd/er/') && lab[x]?.hecho).length;
+    return `<a class="card lab-card" href="${esc(a.lab)}">
+    <div class="lab-card-t"><span class="lab-logo">{BD<i>//</i>LAB}</span>
+      <h2>Laboratorio interactivo</h2>
+      <p>Los temas 1 y 2 con simuladores (codificación, organización de ficheros, árbol de un índice, transacciones, participación y cardinalidad…), ejercicios después de cada lección, <b>diagramas E/R</b> resueltos, <b>minijuegos</b> y un <b>examen aleatorio</b> con 8 preguntas de test y 2 diagramas.</p>
+      ${hechos || diag ? `<p class="lab-card-pr"><b>${hechos}</b> ejercicios hechos · <b>${diag}</b> diagramas hechos</p>` : ''}</div>
+    <span class="btn lima">${hechos ? 'Continuar' : 'Entrar'} ${icon('chev')}</span>
+  </a>`;
+  }
   if (a.id === 'entornos') {
     const hechos = k.filter(x => x.startsWith('ed/ej/')).length, juegos = k.filter(x => x.startsWith('ed/juego/') && lab[x]?.superado).length;
     return `<a class="card lab-card" href="${esc(a.lab)}">

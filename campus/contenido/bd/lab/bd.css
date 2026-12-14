@@ -1,0 +1,127 @@
+/* ===== BD//LAB · Base de datos (encima de lab.css, si.css y ed.css) ===== */
+/* Acento verde esmeralda (el verde de Base de datos en Mi campus) en lugar del naranja de DEV//LAB */
+:root { --acc: #3ddc97; --acc-txt: #0b7a4b; --sobre-acc: #032a1a; --acc-t: #dcf7ea; --grid: rgba(11, 122, 75, .055); --neon: 61, 220, 151; --acc-hover: #6ee7b0;
+  /* colores de los diagramas E/R (los usa er.js con PALETA_CSS) */
+  --er-bg: var(--card); --er-ink: #0d3a2b; --er-line: #3e5347; --er-ent: #e4f1e6; --er-rel: #ffffff; --er-at: #ffffff; --er-card: #1f7a4c; --er-suave: #56645b }
+:root[data-tema="oscuro"] { --bg: #07110d; --grid: rgba(61, 220, 151, .045); --acc-txt: #3ddc97; --acc-t: rgba(61, 220, 151, .12); --card: #0e1a15; --card2: #13221b; --borde: #213a2f; --borde2: #1a2e25; --campo: #0a1511; --hover: #152a21; --barra-bg: #213a2f;
+  --er-ink: #dcefe4; --er-line: #86a596; --er-ent: #173a2b; --er-rel: #0e1a15; --er-at: #0e1a15; --er-card: #5fe0a5; --er-suave: #9fb6aa }
+::selection { background: rgba(var(--neon), .4) }
+.logo .br { color: #3ddc97; text-shadow: 0 0 12px rgba(var(--neon), .55) }
+.logo .sl { color: #fbbf24 }
+.modo-sw button.on { background: #3ddc97; color: #032a1a; box-shadow: 0 0 18px rgba(var(--neon), .35) }
+.xp { color: var(--acc-txt); border-color: rgba(var(--neon), .35) }
+.btn.neon:hover { background: var(--acc-hover) }
+.cursor { background: #3ddc97 }
+.grad { background: linear-gradient(92deg, var(--ok) 0%, var(--teal) 50%, var(--azul) 100%); -webkit-background-clip: text; background-clip: text; color: transparent }
+[data-tema="oscuro"] .grad { background-image: linear-gradient(92deg, #3ddc97, #45c9c9 50%, #7aa5ff) }
+.cuenta div { color: #3ddc97 }
+.toast { border-color: rgba(var(--neon), .4) }
+.caja.nota { --c: var(--ko); --ct: var(--ko-t) }
+
+/* Menú: 5 accesos (3 + 2) y separador de tema */
+.nv-top { grid-template-columns: repeat(6, 1fr) }
+.nv-top a { grid-column: span 2 }
+.nv-top a:nth-child(n+4) { grid-column: span 3 }
+.nv-top a small { font-weight: 500; opacity: .75 }
+.nv-tema { margin: 18px 4px 6px; font: 700 11px var(--sans); text-transform: uppercase; letter-spacing: .08em; color: var(--tenue); border-top: 1px solid var(--borde); padding-top: 12px }
+.nv-tema:first-of-type { margin-top: 0; border-top: 0; padding-top: 0 }
+
+/* ---------- diagramas E/R ---------- */
+.er-fig { margin: 14px 0 }
+.er-fig figcaption { font-size: 13.5px; color: var(--suave); text-align: center; margin-top: 4px }
+.er-w { position: relative; overflow: auto; border: 1px solid var(--borde); border-radius: 14px; background: var(--er-bg); padding: 8px; text-align: center; -webkit-overflow-scrolling: touch }
+.er-w svg { max-width: 100%; height: auto; display: inline-block; vertical-align: top }
+.er-w.real { max-height: 78vh }
+.er-w.real svg { max-width: none }
+.er-zoom { position: sticky; float: right; top: 0; right: 0; width: 32px; height: 32px; margin: -2px -2px 0 6px; border-radius: 9px; border: 1px solid var(--borde); background: var(--card2); color: var(--txt); font-size: 16px; cursor: pointer; z-index: 1 }
+.er-zoom:hover { border-color: var(--acc) }
+.er-lista { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 9px; margin: 8px 0 16px }
+.er-c { display: flex; flex-direction: column; gap: 4px; padding: 12px 14px; border-radius: 14px; border: 1px solid var(--borde); background: var(--card); box-shadow: var(--sombra); color: inherit; text-decoration: none; transition: transform .12s, border-color .12s }
+.er-c:hover { transform: translateY(-2px); border-color: var(--acc) }
+.er-c b { font-size: 15px; line-height: 1.3 }
+.er-c .mod-n { font-size: 12px; color: var(--acc-txt) }
+.er-c-f { display: flex; align-items: center; justify-content: space-between; margin-top: auto }
+.er-c .nivel { color: var(--acc-txt); letter-spacing: 2px }
+.er-c.hecho { border-color: color-mix(in srgb, var(--ok) 55%, var(--borde)) }
+.er-card .mod-f { display: flex; align-items: center; gap: 10px; max-width: 380px }
+.er-card .mod-f .barra { flex: 1 }
+.er-sol { margin-top: 10px }
+.er-claves li { margin: 3px 0 }
+.df-sol .er-w { margin: 8px 0 }
+.er-v > .acc { margin: 12px 0 }
+.btn.on { border-color: var(--ok); background: var(--ok-t) }
+
+/* entrenador de participaciones */
+.er-ent { margin: 14px 0; padding: 14px 16px; border-radius: 16px; border: 1px solid var(--borde); background: var(--card2) }
+.er-ent h3 { margin: 0 0 4px }
+.er-fila { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 14px; padding: 10px 0; border-top: 1px dashed var(--borde) }
+.er-rel { display: flex; flex-wrap: wrap; align-items: center; gap: 6px }
+.er-rel b { font: 700 13.5px var(--mono); padding: 5px 9px; border: 2px solid var(--txt); border-radius: 4px; background: var(--er-ent) }
+.er-rel small { font-size: 12px; color: var(--suave); font-style: italic }
+.er-rombo { font: 700 12px var(--mono); padding: 5px 14px; clip-path: polygon(0 50%, 12px 0, calc(100% - 12px) 0, 100% 50%, calc(100% - 12px) 100%, 12px 100%); background: var(--acc-t); color: var(--acc-txt); border-radius: 2px }
+.er-sel { width: auto; padding: 6px 8px; font: 600 13px var(--mono) }
+.er-ops { display: flex; flex-wrap: wrap; gap: 6px }
+.er-sel.bien, .er-ops .seg.bien { border-color: var(--ok); background: var(--ok-t) }
+.er-sel.mal, .er-ops .seg.mal { border-color: var(--ko); background: var(--ko-t) }
+.er-res { margin-left: 8px }
+@media (max-width: 560px) { .er-fila { flex-direction: column; align-items: flex-start } }
+
+/* ---------- simuladores ---------- */
+.bd-chars { display: flex; flex-wrap: wrap; gap: 6px; margin: 10px 0 }
+.bd-char { min-width: 70px; padding: 7px 9px; border-radius: 11px; border: 1.5px solid var(--borde); background: var(--card2); display: flex; flex-direction: column; align-items: center; gap: 1px; font-size: 12px }
+.bd-char > b { font: 700 22px var(--mono); line-height: 1.2; color: var(--tit) }
+.bd-char code { font: 600 11.5px var(--mono); color: var(--suave) }
+.bd-char.ascii { border-color: color-mix(in srgb, var(--ok) 60%, var(--borde)) }
+.bd-char.ext { border-color: var(--amb); background: var(--amb-t) }
+.bd-char.uni { border-color: var(--mor); background: var(--mor-t) }
+.bd-leyenda { display: flex; flex-wrap: wrap; gap: 6px 14px; font-size: 13px; color: var(--suave) }
+.bd-leyenda i { display: inline-block; width: 11px; height: 11px; border-radius: 3px; margin-right: 5px; vertical-align: -1px; border: 1.5px solid }
+.bd-reg { display: grid; grid-template-columns: repeat(auto-fill, minmax(118px, 1fr)); gap: 5px; margin: 10px 0 }
+.bd-r { padding: 6px 8px; border-radius: 9px; border: 1.5px solid var(--borde); background: var(--card2); font-size: 12.5px; line-height: 1.3; transition: background .2s, border-color .2s }
+.bd-r small { display: block; font: 600 11px var(--mono); color: var(--tenue) }
+.bd-r.leido { background: var(--amb-t); border-color: var(--amb) }
+.bd-r.diana { background: var(--ok-t); border-color: var(--ok); box-shadow: 0 0 0 3px color-mix(in srgb, var(--ok) 25%, transparent) }
+.bd-r.borrado { opacity: .45; text-decoration: line-through }
+.bd-cont { display: flex; flex-wrap: wrap; gap: 8px }
+.bd-cont span { padding: 6px 11px; border-radius: 10px; background: var(--card2); border: 1px solid var(--borde); font-size: 13.5px }
+.bd-cont b { font-family: var(--mono) }
+.bd-arbol svg { width: 100%; height: auto; max-height: 340px; display: block }
+.bd-arbol .ar-l { stroke: var(--borde); stroke-width: 2 }
+.bd-arbol .ar-n { fill: var(--card2); stroke: var(--acc-txt); stroke-width: 2 }
+.bd-arbol .ar-n.mal { stroke: var(--ko); fill: var(--ko-t) }
+.bd-arbol .ar-n.camino { fill: var(--acc-t); stroke-width: 3 }
+.bd-arbol .ar-n.hallado { fill: var(--ok-t); stroke: var(--ok) }
+.bd-arbol text { font: 700 14px var(--mono); fill: var(--txt); text-anchor: middle }
+.bd-arbol text.fe { font: 600 11px var(--sans); fill: var(--tenue) }
+.bd-arbol text.fe.mal { fill: var(--ko) }
+.bd-tabla td, .bd-tabla th { cursor: pointer; transition: background .15s }
+.bd-tabla .sel { background: var(--acc-t) !important; outline: 2px solid var(--acc-txt); outline-offset: -2px }
+.bd-tabla .clave { text-decoration: underline; text-underline-offset: 3px }
+.bd-def { margin: 8px 0; padding: 10px 12px; border-radius: 12px; background: var(--card2); border: 1px solid var(--borde); font-size: 14.5px }
+.bd-def b:first-child { color: var(--acc-txt) }
+.bd-linea { display: flex; gap: 4px; overflow-x: auto; padding-bottom: 4px }
+.bd-linea button { flex: 1 0 86px; padding: 8px 6px; border-radius: 10px; border: 1.5px solid var(--borde); background: var(--card2); color: var(--txt); font: 700 13px var(--mono); cursor: pointer }
+.bd-linea button small { display: block; font: 500 11px var(--sans); color: var(--tenue) }
+.bd-linea button.on { border-color: var(--acc); background: var(--acc-t) }
+.bd-cuentas { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 8px; margin: 8px 0 }
+.bd-cuentas div { padding: 10px 12px; border-radius: 12px; border: 1.5px solid var(--borde); background: var(--card2) }
+.bd-cuentas div.cambia { border-color: var(--amb); background: var(--amb-t) }
+.bd-cuentas b { font: 700 18px var(--mono); display: block }
+.bd-cuentas small { color: var(--suave) }
+.bd-log { margin: 8px 0; padding: 10px 12px; border-radius: 12px; background: var(--ide); color: var(--ide-txt); font: 13px/1.6 var(--mono); max-height: 190px; overflow: auto }
+.bd-log .tag { display: inline-block; min-width: 34px; margin-right: 6px; padding: 0 5px; border-radius: 5px; font-size: 11px; text-align: center; background: #2b3a33 }
+.bd-log .DML { color: #7ee2b0 } .bd-log .TCL { color: #fbbf24 } .bd-log .DDL { color: #7aa5ff } .bd-log .DCL { color: #f0a0d0 }
+.bd-log .err { color: #f07a7a }
+.bd-pasos { display: flex; flex-wrap: wrap; gap: 6px; margin: 6px 0 10px }
+.bd-sgbd { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin: 10px 0 }
+.bd-sgbd > div { padding: 10px 12px; border-radius: 12px; border: 2px solid var(--borde); background: var(--card2); opacity: .5; transition: opacity .2s, border-color .2s }
+.bd-sgbd > div.on { opacity: 1; border-color: var(--acc); background: var(--acc-t) }
+.bd-sgbd b { display: block; font-size: 14.5px }
+.bd-sgbd small { color: var(--suave) }
+.bd-rango { display: grid; grid-template-columns: 150px 1fr auto; gap: 8px; align-items: center; margin: 4px 0 }
+.bd-rango input { width: 100% }
+@media (max-width: 640px) { .bd-sgbd { grid-template-columns: 1fr } .bd-rango { grid-template-columns: 1fr auto } .bd-rango label { grid-column: 1 / -1 } }
+.bd-preg { display: flex; flex-direction: column; gap: 8px; margin: 8px 0 }
+.bd-preg > div { display: flex; flex-wrap: wrap; align-items: center; gap: 8px }
+.bd-preg > div > span { min-width: 220px; flex: 1 }
+.bd-msg-ok { color: var(--ok); font-weight: 700 }

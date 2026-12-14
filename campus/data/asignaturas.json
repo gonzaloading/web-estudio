@@ -1,5 +1,5 @@
 [
-  { "id": "bd",             "nombre": "Base de datos",          "icono": "database", "color": "#1f7a4c", "tint": "#e4f1e6", "plantilla": "codigo" },
+  { "id": "bd",             "nombre": "Base de datos",          "icono": "database", "color": "#1f7a4c", "tint": "#e4f1e6", "plantilla": "codigo", "lab": "contenido/bd/lab/" },
   { "id": "programacion",   "nombre": "Programación",           "icono": "code",     "color": "#2b7a3d", "tint": "#e8f2e3", "plantilla": "codigo", "lab": "contenido/programacion/lab/" },
   { "id": "marcas",         "nombre": "Lenguaje de marcas",     "icono": "brackets", "color": "#6d3fc0", "tint": "#efe8fa", "plantilla": "codigo" },
   { "id": "sistemas",       "nombre": "Sistemas informáticos",  "icono": "monitor",  "color": "#1f5fbf", "tint": "#e5eefb", "plantilla": "teoria", "lab": "contenido/sistemas/lab/" },
